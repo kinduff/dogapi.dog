@@ -21,14 +21,14 @@ RSpec.describe "Sponsor slot" do
   it "shows a sponsor without a picture as text" do
     aside = slot(text)
 
-    expect(aside.at_css("a").text).to eq("Paws Up!")
+    expect(aside.at_css(".sponsor-body a").text).to eq("Paws Up!")
     expect(aside.text).to include("Police dogs vs cat burglars")
     expect(aside.at_css("img")).to be_nil
   end
 
   it "shows a banner that links to the sponsor and says what it is" do
     aside = slot(banner)
-    link = aside.at_css("a")
+    link = aside.at_css("> a")
 
     expect(aside.text).to include("Sponsored")
     expect(link["href"]).to eq("https://playpawsup.com/")
@@ -36,6 +36,15 @@ RSpec.describe "Sponsor slot" do
     expect(link.at_css("img")["src"]).to eq("/sponsors/paws-up.webp")
     expect(link.at_css("img")["alt"]).to eq("Paws Up! Police dogs vs cat burglars")
     expect(link.at_css("source")).to be_nil
+  end
+
+  it "links the sponsored label to the ads email" do
+    [text, banner].each do |env|
+      label = slot(env).at_css(".sponsor-label a")
+
+      expect(label.text).to eq("Sponsored")
+      expect(label["href"]).to eq("mailto:dev@dogapi.dog?subject=Advertising%20on%20Dog%20API")
+    end
   end
 
   it "gives phones their own picture when there is one" do

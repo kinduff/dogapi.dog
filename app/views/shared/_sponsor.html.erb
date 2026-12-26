@@ -1,6 +1,6 @@
 <% if sponsor_present? && ENV["SPONSOR_IMAGE"].present? %>
   <aside class="sponsor sponsor-banner" aria-label="Sponsor">
-    <p class="sponsor-label">Sponsored</p>
+    <p class="sponsor-label"><%= ads_mail_to "Sponsored" %></p>
     <%= link_to ENV["SPONSOR_URL"], target: "_blank", rel: "noopener sponsored" do %>
       <picture>
         <% if ENV["SPONSOR_IMAGE_PHONE"].present? %>
@@ -12,7 +12,7 @@
   </aside>
 <% elsif sponsor_present? %>
   <aside class="sponsor" aria-label="Sponsor">
-    <p class="sponsor-label">Sponsored</p>
+    <p class="sponsor-label"><%= ads_mail_to "Sponsored" %></p>
     <p class="sponsor-body">
       <%= link_to ENV["SPONSOR_NAME"], ENV["SPONSOR_URL"], target: "_blank", rel: "noopener sponsored" %>
       <% if ENV["SPONSOR_TEXT"].present? %>
@@ -28,7 +28,7 @@
       Most of the 60,000 daily requests come from classrooms, bootcamps and
       people learning to code, and it stays free because of that. Your brand
       here helps keep it that way — email
-      <%= mail_to "dev@dogapi.dog", "dev@dogapi.dog", subject: "Advertising on Dog API", class: "sponsor-mail" %>.
+      <%= ads_mail_to "dev@dogapi.dog", class: "sponsor-mail" %>.
     </p>
   </aside>
 <% end %>

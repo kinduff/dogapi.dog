@@ -945,7 +945,7 @@ details.api-fields {
     border: 0;
     padding: 0;
 
-    a,
+    > a,
     img {
         display: block;
     }
@@ -968,6 +968,10 @@ details.api-fields {
     letter-spacing: 0.08em;
     margin: 0 0 0.2rem;
     text-transform: uppercase;
+
+    a:not(:hover) {
+        color: inherit;
+    }
 }
 
 .sponsor-body {

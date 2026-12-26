@@ -43,6 +43,11 @@ module ApplicationHelper
     ENV["SPONSOR_NAME"].present? && ENV["SPONSOR_URL"].present?
   end
 
+  # Where anyone who wants the ad slot writes to, sold or not.
+  def ads_mail_to(label, **options)
+    mail_to "dev@dogapi.dog", label, subject: "Advertising on Dog API", **options
+  end
+
   # Share of breeds that have at least one picture, as a number between 0 and
   # 100. Zero breeds counts as zero rather than dividing by nothing.
   def image_coverage(stats)
