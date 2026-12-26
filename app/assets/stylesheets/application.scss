@@ -939,6 +939,24 @@ details.api-fields {
     }
 }
 
+// A picture brings its own background, so the box around it goes away.
+.sponsor-banner {
+    background: none;
+    border: 0;
+    padding: 0;
+
+    a,
+    img {
+        display: block;
+    }
+
+    img {
+        border-radius: 3px;
+        height: auto;
+        width: 100%;
+    }
+}
+
 .sponsor-label {
     color: var(--text-alt);
     font-size: 0.7rem;

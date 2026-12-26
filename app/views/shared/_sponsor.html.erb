@@ -1,4 +1,16 @@
-<% if sponsor_present? %>
+<% if sponsor_present? && ENV["SPONSOR_IMAGE"].present? %>
+  <aside class="sponsor sponsor-banner" aria-label="Sponsor">
+    <p class="sponsor-label">Sponsored</p>
+    <%= link_to ENV["SPONSOR_URL"], target: "_blank", rel: "noopener sponsored" do %>
+      <picture>
+        <% if ENV["SPONSOR_IMAGE_PHONE"].present? %>
+          <source media="(max-width: 600px)" srcset="<%= ENV["SPONSOR_IMAGE_PHONE"] %>" width="1080" height="192">
+        <% end %>
+        <img src="<%= ENV["SPONSOR_IMAGE"] %>" alt="<%= [ENV["SPONSOR_NAME"], ENV["SPONSOR_TEXT"]].compact_blank.join(" ") %>" width="1440" height="120">
+      </picture>
+    <% end %>
+  </aside>
+<% elsif sponsor_present? %>
   <aside class="sponsor" aria-label="Sponsor">
     <p class="sponsor-label">Sponsored</p>
     <p class="sponsor-body">
